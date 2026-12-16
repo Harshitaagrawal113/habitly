@@ -139,3 +139,26 @@ footer {
 footer a {
   color: var(--teal-dark);
 }
+
+/* Tablets: show two columns */
+@media (max-width: 768px) {
+  section {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Phones: show one column */
+@media (max-width: 480px) {
+  header {
+    padding: var(--space-2);
+  }
+
+  main {
+    padding: var(--space-3) var(--space-2);
+  }
+
+  section {
+    grid-template-columns: 1fr;
+    gap: var(--space-2);
+  }
+}
