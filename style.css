@@ -1,4 +1,4 @@
-/* Colors and spacing from the design guide */
+
 :root {
   --navy: #0B1F3A;
   --teal: #14B8A6;
@@ -17,7 +17,7 @@
   --card-shadow: 0 4px 16px rgba(11, 31, 58, 0.08);
 }
 
-/* Basic page styling */
+
 * {
   box-sizing: border-box;
 }
@@ -29,7 +29,7 @@ body {
   font-family: "Inter", Arial, sans-serif;
 }
 
-/* Header */
+
 header {
   background-color: var(--navy);
   color: var(--white);
@@ -46,7 +46,9 @@ header p {
   margin: 0;
 }
 
-/* Main content */
+.logo-dot {
+  color: var(--teal);
+}
 main {
   max-width: 1120px;
   margin: 0 auto;
@@ -65,7 +67,7 @@ section h2 {
   margin: 0;
 }
 
-/* Summary cards and habit cards */
+
 section div,
 article {
   background-color: var(--white);
@@ -107,7 +109,7 @@ article p {
   margin: 0 0 var(--space-3);
 }
 
-/* Complete buttons */
+
 button {
   background-color: var(--teal);
   color: var(--white);
@@ -129,7 +131,7 @@ button:focus-visible {
   outline-offset: 3px;
 }
 
-/* Footer */
+
 footer {
   color: var(--muted);
   text-align: center;
@@ -140,14 +142,14 @@ footer a {
   color: var(--teal-dark);
 }
 
-/* Tablets: show two columns */
+
 @media (max-width: 768px) {
   section {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
-/* Phones: show one column */
+
 @media (max-width: 480px) {
   header {
     padding: var(--space-2);
