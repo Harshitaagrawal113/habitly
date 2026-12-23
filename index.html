@@ -42,6 +42,33 @@
     </section>
     <section id="habits-section">
        <h2>Your Habits</h2>
+      <form id="habit-form">
+  <h2>Add a habit</h2>
+
+  <label for="habit-name">Habit name</label>
+  <input
+    id="habit-name"
+    type="text"
+    placeholder="For example: Drink water"
+    autocomplete="off"
+  >
+
+  <fieldset>
+    <legend>Choose an emoji</legend>
+
+    <label><input type="radio" name="emoji" value="💧" checked> 💧</label>
+    <label><input type="radio" name="emoji" value="📚"> 📚</label>
+    <label><input type="radio" name="emoji" value="🏃"> 🏃</label>
+    <label><input type="radio" name="emoji" value="🧘"> 🧘</label>
+    <label><input type="radio" name="emoji" value="💻"> 💻</label>
+    <label><input type="radio" name="emoji" value="🥗"> 🥗</label>
+    <label><input type="radio" name="emoji" value="😴"> 😴</label>
+    <label><input type="radio" name="emoji" value="✍️"> ✍️</label>
+  </fieldset>
+
+  <button type="submit">Add habit</button>
+  <p id="form-message" role="status"></p>
+</form>
       </section>
    
    
