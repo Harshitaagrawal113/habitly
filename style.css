@@ -1,11 +1,12 @@
-
 :root {
   --navy: #0B1F3A;
   --teal: #14B8A6;
+  --teal-dark: #0F766E;
   --background: #F8FAFC;
   --white: #FFFFFF;
   --muted: #64748B;
-  --teal-dark: #0F9587;
+  --red: #B91C1C;
+  --border: #CBD5E1;
 
   --space-1: 8px;
   --space-2: 16px;
@@ -22,145 +23,374 @@
   box-sizing: border-box;
 }
 
+
 body {
   margin: 0;
+  font-family: "Inter", Arial, sans-serif;
   background-color: var(--background);
   color: var(--navy);
-  font-family: "Inter", Arial, sans-serif;
 }
 
 
 header {
-  background-color: var(--navy);
-  color: var(--white);
-  padding: var(--space-3) var(--space-4);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: var(--space-2);
-  flex-wrap: wrap;
-}
-
-header h1,
-header p {
-  margin: 0;
-}
-
-.logo-dot {
-  color: var(--teal);
-}
-main {
-  max-width: 1120px;
+  max-width: 1024px;
   margin: 0 auto;
   padding: var(--space-4) var(--space-3);
 }
 
-section {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: var(--space-3);
-  margin-bottom: var(--space-5);
+
+header h1 {
+  font-size: 36px;
+  margin: 0 0 var(--space-1);
 }
 
-section h2 {
-  grid-column: 1 / -1;
+
+header p {
+  margin: 0;
+  color: var(--muted);
+}
+
+
+.logo-dot {
+  color: var(--teal);
+}
+
+
+main {
+  max-width: 1024px;
+  margin: 0 auto;
+  padding: 0 var(--space-3) var(--space-4);
+}
+
+
+section {
+  margin-bottom: var(--space-4);
+}
+
+
+h2 {
+  margin: 0 0 var(--space-2);
+  font-size: 22px;
+}
+
+
+/* Daily quote */
+
+.quote-card {
+  background-color: var(--navy);
+  color: var(--white);
+  border-radius: var(--card-radius);
+  padding: var(--space-4);
+  box-shadow: var(--card-shadow);
+}
+
+
+.quote-card h2 {
+  font-size: 16px;
+  color: var(--teal);
+}
+
+
+#quote-text {
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.5;
+  margin: 0 0 var(--space-2);
+}
+
+
+#quote-author {
+  color: var(--teal);
   margin: 0;
 }
 
 
-section div,
-article {
+/* Progress */
+
+.stat-card {
   background-color: var(--white);
   border-radius: var(--card-radius);
   box-shadow: var(--card-shadow);
   padding: var(--space-3);
+  text-align: center;
 }
 
-section div p {
-  color: var(--teal);
-  font-size: 28px;
+
+.stat-card p {
+  font-size: 32px;
   font-weight: 700;
+  color: var(--teal-dark);
   margin: 0 0 var(--space-1);
 }
 
-section div h3 {
-  color: var(--muted);
-  font-size: 14px;
+
+.stat-card h3 {
+  font-size: 15px;
   font-weight: 500;
+  color: var(--muted);
   margin: 0;
 }
 
-article {
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+/* Add habit form */
+
+.form-card {
+  background-color: var(--white);
+  padding: var(--space-3);
+  border-radius: var(--card-radius);
+  box-shadow: var(--card-shadow);
 }
 
-article:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 8px 24px rgba(11, 31, 58, 0.14);
+
+form {
+  display: grid;
+  gap: var(--space-2);
 }
 
-article h3 {
-  margin: 0 0 var(--space-2);
+
+form label,
+legend {
+  font-weight: 500;
 }
 
-article p {
-  color: var(--teal-dark);
-  font-weight: 600;
-  margin: 0 0 var(--space-3);
+
+input[type="text"] {
+  width: 100%;
+  padding: var(--space-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font: inherit;
+  background-color: var(--background);
+  color: var(--navy);
 }
 
+
+fieldset {
+  margin: 0;
+  padding: var(--space-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+
+.emoji-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+
+.emoji-options label {
+  position: relative;
+  cursor: pointer;
+}
+
+
+.emoji-options input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+
+.emoji-options span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 44px;
+  height: 44px;
+
+  background-color: var(--background);
+  border: 2px solid var(--border);
+  border-radius: 8px;
+
+  font-size: 22px;
+}
+
+
+.emoji-options input:checked + span {
+  border-color: var(--teal);
+}
+
+
+.emoji-options input:focus-visible + span {
+  outline: 3px solid var(--navy);
+  outline-offset: 2px;
+}
+
+
+/* Buttons */
 
 button {
   background-color: var(--teal);
-  color: var(--white);
-  border: 0;
+  color: var(--navy);
+
+  border: none;
   border-radius: 8px;
+
   padding: var(--space-1) var(--space-2);
+
   font: inherit;
   font-weight: 600;
+
   cursor: pointer;
+
   transition: background-color 0.2s ease;
 }
 
+
 button:hover {
   background-color: var(--teal-dark);
+  color: var(--white);
 }
 
-button:focus-visible {
+
+button:focus-visible,
+input[type="text"]:focus-visible {
   outline: 3px solid var(--navy);
   outline-offset: 3px;
 }
 
 
-footer {
+form button {
+  justify-self: start;
+}
+
+
+/* Habit cards */
+
+.habits-grid {
+  display: grid;
+
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  gap: var(--space-2);
+}
+
+
+article {
+  background-color: var(--white);
+
+  padding: var(--space-3);
+
+  border-radius: var(--card-radius);
+
+  box-shadow: var(--card-shadow);
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+
+article:hover {
+  transform: translateY(-4px);
+
+  box-shadow: 0 8px 24px rgba(11, 31, 58, 0.14);
+}
+
+
+article h3 {
+  margin: 0 0 var(--space-3);
+  overflow-wrap: anywhere;
+}
+
+
+.card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+
+.complete-button.is-done {
+  background-color: var(--navy);
+  color: var(--white);
+}
+
+
+.delete-button {
+  background-color: #FEE2E2;
+  color: var(--red);
+}
+
+
+.delete-button:hover {
+  background-color: var(--red);
+  color: var(--white);
+}
+
+
+/* Messages */
+
+#form-message,
+#storage-message,
+.empty-message {
   color: var(--muted);
+  margin: 0;
+}
+
+
+.empty-message {
+  grid-column: 1 / -1;
+
+  background-color: var(--white);
+
+  padding: var(--space-3);
+
+  border-radius: var(--card-radius);
+}
+
+
+/* Footer */
+
+footer {
   text-align: center;
   padding: var(--space-3);
+  color: var(--muted);
 }
+
 
 footer a {
   color: var(--teal-dark);
 }
 
 
+/* Tablet */
+
 @media (max-width: 768px) {
-  section {
-    grid-template-columns: repeat(2, 1fr);
+
+  .habits-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
 }
 
 
-@media (max-width: 480px) {
-  header {
-    padding: var(--space-2);
-  }
+/* Mobile */
 
-  main {
+@media (max-width: 480px) {
+
+  header {
     padding: var(--space-3) var(--space-2);
   }
 
-  section {
-    grid-template-columns: 1fr;
-    gap: var(--space-2);
+  main {
+    padding: 0 var(--space-2) var(--space-3);
   }
+
+  .habits-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .quote-card {
+    padding: var(--space-3);
+  }
+
+  #quote-text {
+    font-size: 18px;
+  }
+
 }
