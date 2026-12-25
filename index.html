@@ -1,89 +1,150 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <title>Habitly | Build habits that stick</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  >
+
+  <link rel="stylesheet" href="style.css">
+
   <script src="script.js" defer></script>
 </head>
 
 <body>
 
-
   <header>
-  <h1>Habitly<span class="logo-dot">.</span></h1>
-    <p>Tuesday, 15 December 2026</p>
+    <h1>Habitly<span class="logo-dot">.</span></h1>
+    <p id="current-date"></p>
   </header>
 
   <main>
 
-  
-    <section>
+    <section class="quote-card" aria-label="Daily quote">
+      <h2>Daily Quote</h2>
+
+      <p id="quote-text">Loading...</p>
+
+      <p id="quote-author"></p>
+    </section>
+
+    <section class="progress-section">
+
       <h2>Your Progress</h2>
 
-      <div>
-        <p>3/5</p>
+      <div class="stat-card">
+
+        <p id="done-today">0/5</p>
+
         <h3>Done today</h3>
+
       </div>
 
-      <div>
-        <p>12 days</p>
-        <h3>Best streak</h3>
-      </div>
-
-      <div>
-        <p>86%</p>
-        <h3>Week rate</h3>
-      </div>
     </section>
-    <section id="habits-section">
-       <h2>Your Habits</h2>
+
+    <section class="form-card">
+
+      <h2>Add a habit</h2>
+
       <form id="habit-form">
-  <h2>Add a habit</h2>
 
-  <label for="habit-name">Habit name</label>
-  <input
-    id="habit-name"
-    type="text"
-    placeholder="For example: Drink water"
-    autocomplete="off"
-  >
+        <label for="habit-name">Habit name</label>
 
-  <fieldset>
-    <legend>Choose an emoji</legend>
+        <input
+          type="text"
+          id="habit-name"
+          placeholder="e.g. Drink water"
+          autocomplete="off"
+        >
 
-    <label><input type="radio" name="emoji" value="💧" checked> 💧</label>
-    <label><input type="radio" name="emoji" value="📚"> 📚</label>
-    <label><input type="radio" name="emoji" value="🏃"> 🏃</label>
-    <label><input type="radio" name="emoji" value="🧘"> 🧘</label>
-    <label><input type="radio" name="emoji" value="💻"> 💻</label>
-    <label><input type="radio" name="emoji" value="🥗"> 🥗</label>
-    <label><input type="radio" name="emoji" value="😴"> 😴</label>
-    <label><input type="radio" name="emoji" value="✍️"> ✍️</label>
-  </fieldset>
+        <fieldset>
 
-  <button type="submit">Add habit</button>
-  <p id="form-message" role="status"></p>
-</form>
-      </section>
-   
-   
-      
+          <legend>Choose an emoji</legend>
 
-      
+          <div class="emoji-options">
+
+            <label>
+              <input type="radio" name="emoji" value="💧" checked>
+              <span>💧</span>
+            </label>
+
+            <label>
+              <input type="radio" name="emoji" value="📚">
+              <span>📚</span>
+            </label>
+
+            <label>
+              <input type="radio" name="emoji" value="🏃">
+              <span>🏃</span>
+            </label>
+
+            <label>
+              <input type="radio" name="emoji" value="🧘">
+              <span>🧘</span>
+            </label>
+
+            <label>
+              <input type="radio" name="emoji" value="💻">
+              <span>💻</span>
+            </label>
+
+            <label>
+              <input type="radio" name="emoji" value="🥗">
+              <span>🥗</span>
+            </label>
+
+            <label>
+              <input type="radio" name="emoji" value="😴">
+              <span>😴</span>
+            </label>
+
+            <label>
+              <input type="radio" name="emoji" value="✍️">
+              <span>✍️</span>
+            </label>
+
+          </div>
+
+        </fieldset>
+
+        <button type="submit">Add habit</button>
+
+        <p id="form-message" role="status"></p>
+
+      </form>
+
+    </section>
+
+    <section id="habits-section">
+
+      <h2>Your Habits</h2>
+
+      <div id="habits-grid" class="habits-grid"></div>
+
+    </section>
+
+    <p id="storage-message" role="status"></p>
+
   </main>
 
-
   <footer>
+
     <p>
       Built with the CodGen Frontend Internship |
       <a href="https://codgen.in/">codgen.in</a>
     </p>
+
   </footer>
 
 </body>
+
 </html>
